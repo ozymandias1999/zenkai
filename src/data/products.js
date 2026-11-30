@@ -7,7 +7,7 @@ const products = [
     series: "Demon Slayer",
     price: 189.90,
     originalPrice: 219.90,
-    image: "/images/products/tanjiro.png",
+    image: "/images/products/tanjiro3.webp",
     status: "available",
     tag: "new"
   },
@@ -18,7 +18,7 @@ const products = [
     series: "One Piece",
     price: 249.90,
     originalPrice: null,
-    image: "/images/products/luffy.png",
+    image: "/images/products/luffy.jpg",
     status: "available",
     tag: null
   },
@@ -29,7 +29,7 @@ const products = [
     series: "Dragon Ball",
     price: 159.90,
     originalPrice: null,
-    image: "/images/products/goku.png",
+    image: "/images/products/goku1.jpg",
     status: "preorder",
     tag: "new"
   },
@@ -40,7 +40,7 @@ const products = [
     series: "Jujutsu Kaisen",
     price: 199.90,
     originalPrice: 229.90,
-    image: "/images/products/gojo.png",
+    image: "/images/products/gojo.webp",
     status: "sold-out",
     tag: "offer"
   }
