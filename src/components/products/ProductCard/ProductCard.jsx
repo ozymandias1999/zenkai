@@ -1,8 +1,17 @@
 import { Link } from "react-router-dom"
 import styles from "./ProductCard.module.css"
 import { Heart } from "lucide-react"
+import { productStatusConfig } from "./productStatusConfig"
 
 export default function ProductCard ({product}) {
+
+    const status = productStatusConfig[product.status] ||  {
+            label :"Desconocido",
+            buttonText : "No disponible",
+            disabled : true
+        }
+    
+
 
     return (
         <article className={styles.productCard}>
@@ -17,15 +26,15 @@ export default function ProductCard ({product}) {
                 <p className={styles.productCategory}>{product.category}</p>
                 <h3 className={styles.productName}>{product.name}</h3>
                 { product.originalPrice > product.price && <div className={styles.originalPrice}>
-                    <p className={styles.productOriginalPrice} >{product.originalPrice > product.price ? `S/ ${product.originalPrice}` : null}</p>
-                    <p className={styles.discount} >{product.originalPrice> product.price ? ` ${Math.round((1-product.price / product.originalPrice)*100)}% OFF`: null }</p>
-                </div>}
+                    <p className={styles.productOriginalPrice} >{ `S/ ${product.originalPrice}` }</p>
+                    <p className={styles.discount} >{` ${Math.round((1-product.price / product.originalPrice)*100)}% OFF`}</p>
+                </div> }
                 <div className={styles.productPrice}>
                     S/ {product.price.toFixed(2)}
                 </div>
-                <p className={styles.productStatus}>{product.status === "available" ? "Disponible" : product.status === "pre-order" ? "Pre-Venta" : "Agotado"}</p>
-                <button className={styles.addToCartButton} type="button" disabled={product.status === "sold-out"}>
-                    {product.status === "sold-out" ? "Agotado" : "Añadir al carrito"}
+                <p className={styles.productStatus}>{status.label}</p>
+                <button className={styles.addToCartButton} type="button" disabled={status.disabled}>
+                    {status.buttonText}
                 </button>
             </div>
         </article>
